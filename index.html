@@ -4,51 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8f7f2">
-  <meta name="description" content="《形势与政策》小组海上观察档案。查看黄海、东海、南海的逐日记录，比较小组研判并核对公开资料。">
+  <meta name="description" content="追踪黄海、东海与南海的公开通报，按海域查看最新消息和历史观察。">
   <meta name="page-type" content="service"><meta name="site-kind" content="other">
-  <title>三海观察 · 海上动态课堂档案</title>
+  <title>三海观察 · 黄海、东海与南海动态</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <script defer src="archive.js"></script><script defer src="app.js"></script>
+  <script defer src="archive.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast"><div class="wrap mast-inner">
   <a class="wordmark" href="#top" aria-label="三海观察首页"><img width="40" height="40" src="assets/mark.svg" alt=""><span>三海观察</span></a>
-  <nav aria-label="主要导航"><a href="#regions">海域研判</a><a href="#timeline">事件时间线</a><button class="source-nav" type="button" data-dialog="sources"><span aria-hidden="true">☰</span> 资料索引</button></nav>
+  <nav aria-label="主要导航"><a href="#timeline">动态时间线</a><a href="#regions">历史观察</a><button class="source-nav" type="button" data-dialog="sources"><span aria-hidden="true">☰</span> 资料索引</button></nav>
 </div></header>
 <main id="main">
-<section id="top" class="hero" aria-labelledby="hero-title" data-enter>
- <div class="wrap hero-inner">
-  <div class="hero-copy">
-    <div class="period"><i></i><span>2026.10.27 — 11.26</span></div>
-    <h1 id="hero-title">一个月，<br><em>三片海域。</em></h1>
-    <p class="hero-description">从黄海到钓鱼岛附近，再到黄岩岛海域。把海上行动与外交沟通放回同一条时间线，看看变化发生在哪里。</p>
-    <div class="hero-actions"><a class="button solid" href="#regions">比较三个海域</a><button type="button" class="text-action" data-dialog="photo">核对黄岩岛照片</button></div>
-  </div>
-  <figure class="hero-figure">
+<section id="top" class="intro" aria-labelledby="hero-title"><div class="wrap intro-inner">
+ <div><h1 id="hero-title">黄海、东海与南海</h1><p class="hero-description">追踪海上执法、渔业合作与涉海外交。沿时间线查看公开通报，回到原文了解各方表述。</p></div>
+ <figure class="hero-figure">
    <img class="hero-pic" src="assets/coast.webp" width="1440" height="1080" alt="从台湾野柳海岸望向海面和远处的海岬。">
    <figcaption><span>台湾野柳海岸 · 海域背景图</span><span><a class="ref" href="https://commons.wikimedia.org/wiki/File:View_of_South_China_Sea.jpg" target="_blank" rel="noopener noreferrer">Jacob.jose 摄</a> · <a class="ref" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></span></figcaption>
   </figure>
- </div>
- <div class="wrap overview" aria-label="三个方向的小组判断">
-  <a href="#yellow" class="o-entry"><span class="o-place">黄海</span><span class="o-take">外交出现缓和信号</span></a>
-  <a href="#east" class="o-entry"><span class="o-place">东海 <small>钓鱼岛方向</small></span><span class="o-take">26 日局部升温</span></a>
-  <a href="#south" class="o-entry"><span class="o-place">南海</span><span class="o-take">外交磋商持续</span></a>
- </div>
-</section>
+</div></section>
+<section id="timeline" class="timeline section" aria-labelledby="timeline-title"><div class="wrap">
+ <div class="section-head"><div><h2 id="timeline-title">动态时间线</h2></div>
+ <div class="filters" role="group" aria-label="筛选海域"><button data-scope="all" aria-pressed="true">全部海域</button><button data-scope="yellow" aria-pressed="false">黄海</button><button data-scope="east" aria-pressed="false">东海</button><button data-scope="south" aria-pressed="false">南海</button></div></div>
+ <div class="feed-tools"><div class="feed-modes" role="group" aria-label="时间线类型"><button data-mode="live" aria-pressed="true">公开通报</button><button data-mode="archive" aria-pressed="false">历史事件</button></div>
+ <button class="text-action" id="refresh-feed" type="button">检查更新</button></div>
+ <p id="feed-status" role="status">正在读取公开通报…</p>
+ <p id="result-count"></p><div id="event-list"></div>
+</div></section>
 <section id="regions" class="regions section" aria-labelledby="regions-title"><div class="wrap">
- <div class="section-head"><div><p class="eyebrow">小组研判</p><h2 id="regions-title">三个方向，分别怎么看？</h2></div>
+ <div class="section-head"><div><p class="eyebrow">历史观察 · 2026 年 10 月 27 日至 11 月 26 日</p><h2 id="regions-title">一个月里的三海变化</h2></div>
  <div class="tabs" role="tablist" aria-label="选择海域"><button id="yellow" role="tab" aria-controls="region-panel" aria-selected="true" data-region="yellow">黄海</button><button id="east" role="tab" aria-controls="region-panel" aria-selected="false" tabindex="-1" data-region="east">东海</button><button id="south" role="tab" aria-controls="region-panel" aria-selected="false" tabindex="-1" data-region="south">南海</button></div></div>
  <div id="region-panel" role="tabpanel" aria-labelledby="yellow"></div>
 </div></section>
-<section id="timeline" class="timeline section" aria-labelledby="timeline-title"><div class="wrap">
-  <div class="section-head"><div><p class="eyebrow">按事件发生日排列</p><h2 id="timeline-title">一个月的事件时间线</h2></div>
-   <div class="filters" role="group" aria-label="筛选时间线"><button data-scope="all" aria-pressed="true">全部</button><button data-scope="yellow" aria-pressed="false">黄海</button><button data-scope="east" aria-pressed="false">东海</button><button data-scope="south" aria-pressed="false">南海</button></div>
-  </div><p id="result-count" role="status"></p><div id="event-list"></div>
-</div></section>
 </main>
-<footer><div class="wrap foot"><div><a class="wordmark foot-brand" href="#top"><img width="31" height="31" src="assets/mark.svg" alt="">三海观察</a><p>《形势与政策》课堂汇报 · 选题 3.3</p></div><span>观察期　2026 年 10 月 27 日至 11 月 26 日</span><button class="text-action" data-dialog="sources">查阅资料索引</button></div></footer>
+<footer><div class="wrap foot"><a class="wordmark foot-brand" href="#top"><img width="31" height="31" src="assets/mark.svg" alt="">三海观察</a><span>公开通报每 6 小时检查一次 · 时间均为北京时间</span><button class="text-action" data-dialog="sources">来源与收录口径</button></div></footer>
 <dialog id="reader" aria-labelledby="reader-title"><div class="dialog-top"><span class="dialog-brand">三海观察 · 资料核对</span><button id="close-reader" aria-label="关闭资料窗口" type="button">关闭</button></div><div id="reader-content"></div></dialog>
 <noscript><p>请启用浏览器的 JavaScript，以切换海域、筛选事件和查看来源。</p></noscript>
 </body></html>

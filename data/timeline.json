@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-04T21:08:53+08:00",
+  "channels": [
+    {
+      "id": "ccg-law",
+      "name": "中国海警局 · 维权执法",
+      "url": "https://www.ccg.gov.cn/wqzf/",
+      "status": "ok",
+      "lastSuccess": "2026-12-04T21:08:53+08:00"
+    },
+    {
+      "id": "ccg-coop",
+      "name": "中国海警局 · 国际合作",
+      "url": "https://www.ccg.gov.cn/gjhz/",
+      "status": "unavailable",
+      "lastSuccess": "2026-12-04T21:05:37+08:00"
+    },
+    {
+      "id": "ccg-news",
+      "name": "中国海警局 · 海警要闻",
+      "url": "https://www.ccg.gov.cn/hjyw/",
+      "status": "ok",
+      "lastSuccess": "2026-12-04T21:08:53+08:00"
+    },
+    {
+      "id": "mfa-oceans",
+      "name": "外交部 · 边界与海洋事务司",
+      "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/xgxw_674673/",
+      "status": "ok",
+      "lastSuccess": "2026-12-04T21:08:53+08:00"
+    },
+    {
+      "id": "mfa-brief",
+      "name": "外交部 · 例行记者会",
+      "url": "https://www.mfa.gov.cn/web/wjdt_674879/fyrbt_674889/",
+      "status": "ok",
+      "lastSuccess": "2026-12-04T21:08:53+08:00"
+    }
+  ],
+  "items": [
+    {
+      "date": "2026-11-29",
+      "regions": [
+        "south"
+      ],
+      "title": "中国海警位中国黄岩岛领海及周边区域执法巡查",
+      "channel": "ccg-news",
+      "url": "https://www.ccg.gov.cn/hjyw/202611/t20261129_3292.html"
+    },
+    {
+      "date": "2026-11-27",
+      "regions": [
+        "east"
+      ],
+      "title": "中国海警依法驱离日非法进入我钓鱼岛领海船只",
+      "channel": "ccg-law",
+      "url": "https://www.ccg.gov.cn/wqzf/202611/t20261127_3290.html"
+    },
+    {
+      "date": "2026-11-27",
+      "regions": [
+        "south"
+      ],
+      "title": "中越海警2026年第2次北部湾联合巡逻圆满结束",
+      "channel": "ccg-coop",
+      "url": "https://www.ccg.gov.cn/gjhz/202611/t20261127_3288.html"
+    },
+    {
+      "date": "2026-11-26",
+      "regions": [
+        "east"
+      ],
+      "title": "2026年11月26日外交部发言人郭嘉昆主持例行记者会",
+      "channel": "mfa-brief",
+      "url": "https://www.mfa.gov.cn/web/wjdt_674879/fyrbt_674889/202611/t20261126_12067797.shtml"
+    },
+    {
+      "date": "2026-11-09",
+      "regions": [
+        "east"
+      ],
+      "title": "中国海警舰艇编队11月9日在我钓鱼岛及其附属岛屿领海内维权巡航",
+      "channel": "ccg-law",
+      "url": "https://www.ccg.gov.cn/wqzf/202611/t20261109_3279.html"
+    },
+    {
+      "date": "2026-10-30",
+      "regions": [
+        "south"
+      ],
+      "title": "中国海警位中国黄岩岛领海及周边区域执法巡查",
+      "channel": "ccg-news",
+      "url": "https://www.ccg.gov.cn/hjyw/202610/t20261030_3259.html"
+    },
+    {
+      "date": "2026-10-22",
+      "regions": [
+        "yellow"
+      ],
+      "title": "中韩举行海域划界谈判工作组第十六轮会谈",
+      "channel": "mfa-oceans",
+      "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/xgxw_674673/202610/t20261022_12045385.shtml"
+    },
+    {
+      "date": "2026-10-15",
+      "regions": [
+        "south"
+      ],
+      "title": "落实《南海各方行为宣言》第59次联合工作组会在文莱斯里巴加湾举行",
+      "channel": "mfa-oceans",
+      "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/xgxw_674673/202610/t20261015_12040859.shtml"
+    },
+    {
+      "date": "2026-10-10",
+      "regions": [
+        "east"
+      ],
+      "title": "中国海警舰艇编队10月10日在我钓鱼岛及其附属岛屿领海内维权巡航",
+      "channel": "ccg-law",
+      "url": "https://www.ccg.gov.cn/wqzf/202610/t20261010_3249.html"
+    },
+    {
+      "date": "2026-10-08",
+      "regions": [
+        "yellow"
+      ],
+      "title": "中韩海上执法部门开展中韩渔业协定暂定措施水域联合巡航",
+      "channel": "ccg-news",
+      "url": "https://www.ccg.gov.cn/hjyw/202610/t20261008_3247.html"
+    },
+    {
+      "date": "2026-09-30",
+      "regions": [
+        "south"
+      ],
+      "title": "中国海警位中国黄岩岛领海及周边区域执法巡查",
+      "channel": "ccg-news",
+      "url": "https://www.ccg.gov.cn/hjyw/202609/t20260930_3240.html"
+    },
+    {
+      "date": "2026-09-27",
+      "regions": [
+        "south"
+      ],
+      "title": "中国海警位黄岩岛附近海域组织维权执法管控演练",
+      "channel": "ccg-news",
+      "url": "https://www.ccg.gov.cn/hjyw/202609/t20260927_3235.html"
+    },
+    {
+      "date": "2026-09-22",
+      "regions": [
+        "yellow"
+      ],
+      "title": "中韩举行海洋事务对话合作机制第四次会议",
+      "channel": "mfa-oceans",
+      "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/xgxw_674673/202609/t20260922_12028259.shtml"
+    },
+    {
+      "date": "2026-09-11",
+      "regions": [
+        "south"
+      ],
+      "title": "落实《南海各方行为宣言》第58次联合工作组会在菲律宾马尼拉举行",
+      "channel": "mfa-oceans",
+      "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/xgxw_674673/202609/t20260911_12020515.shtml"
+    },
+    {
+      "date": "2026-08-21",
+      "regions": [
+        "south"
+      ],
+      "title": "落实《南海各方行为宣言》第57次联合工作组会在菲律宾马尼拉举行",
+      "channel": "mfa-oceans",
+      "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/xgxw_674673/202608/t20260821_12008083.shtml"
+    }
+  ]
+}

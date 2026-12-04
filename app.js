@@ -37,17 +37,124 @@
     const extra=key==='east'?'<button class="text-action" data-dialog="table">核对日表：97 艘次中含 6 艘次</button>':'';
     panel.innerHTML='<div class="region-feature">'+regionMaterials(key)+'<article><h3>'+r.title+'</h3><p>'+r.evidence+'</p><h4>判断范围</h4><p>'+r.limit+'</p><h4>中方公开立场与做法</h4><p>'+r.stance+'</p>'+extra+'</article></div>'+references(r.refs)+'<button class="region-follow" type="button" data-follow="'+key+'">查看'+r.name+'事件时间线</button>';
   }
-  function setScope(scope) {
-    if (scope!=='all' && !(scope in regions)) return;
-    currentScope=scope;
-    $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===scope)));
-    const selected=events.filter(e=>scope==='all'||e.region===scope);
-    $('#result-count').textContent=(scope==='all'?'三个方向':regions[scope].name)+' · '+selected.length+' 条记录';
-    $('#event-list').innerHTML=selected.map(e=>'<details class="record"><summary><time datetime="2026-'+e.date.replace('.','-')+'">'+e.date+'</time><span class="sea">'+regions[e.region].name+'</span><span class="record-title">'+e.title+'</span><span class="kind">'+e.kind+'</span><span class="plus" aria-hidden="true"></span></summary><div class="record-detail"><p>'+e.text+'</p>'+references(e.refs)+(e.detail?'<button class="text-action" data-dialog="photo">查看原图与日期</button>':'')+'</div></details>').join('');
+  let mode = location.protocol === 'file:' && !window.OFFLINE_FEED ? 'archive' : 'live';
+  let feed = window.OFFLINE_FEED || null;
+  let loading = false;
+  let readFailed = false;
+  let visibleCount = 20;
+  const allowedHosts = new Set(['www.mfa.gov.cn', 'www.ccg.gov.cn']);
+  const timeFormat = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false});
+
+  function safeText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
   }
+  function officialLink(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && !url.username && !url.password && allowedHosts.has(url.hostname);
+    } catch { return false; }
+  }
+  function stamp(value) { return timeFormat.format(new Date(value)); }
+  function channelNames() { return new Map((feed?.channels || []).map(c => [c.id, c.name])); }
+
+  function renderTimeline() {
+    const list = $('#event-list');
+    const open = new Set([...list.querySelectorAll('details[open]')].map(d => d.dataset.id));
+    const active = document.activeElement;
+    const focusId = active?.tagName === 'SUMMARY' ? active.parentElement.dataset.id : null;
+    const moreFocused = active?.id === 'more-records';
+    const isLive = mode === 'live';
+    const names = channelNames();
+    const rows = isLive
+      ? (feed?.items || []).filter(e => currentScope === 'all' || e.regions.includes(currentScope))
+      : [...events].reverse().filter(e => currentScope === 'all' || e.region === currentScope);
+    const group = currentScope === 'all' ? '全部海域' : regions[currentScope].name;
+    $('#result-count').textContent = group + ' · ' + rows.length + (isLive ? ' 篇通报，按发布日期倒序' : ' 条历史事件，按发生日倒序');
+    list.innerHTML = rows.slice(0, visibleCount).map(e => {
+      const ids = isLive ? e.regions : [e.region];
+      const id = isLive ? e.url : e.refs[0];
+      const day = isLive ? e.date : '2026-' + e.date.replace('.', '-');
+      const seas = ids.map(k => regions[k].name).join('、');
+      const title = isLive && e.channel === 'mfa-brief' ? '外交部例行记者会涉及' + seas + '议题' : e.title;
+      const kind = isLive ? names.get(e.channel).split(' · ')[0] : e.kind;
+      const detail = isLive
+        ? '<p>' + safeText(names.get(e.channel)) + '于' + safeText(day) + '发布。' +
+          (e.channel === 'mfa-brief' ? '本场记者会答问涉及' + safeText(seas) + '。' : '') +
+          '</p><a class="ref" href="' + safeText(e.url) + '" target="_blank" rel="noopener noreferrer">' + safeText(e.title) + ' ↗</a>'
+        : '<p>' + safeText(e.text) + '</p>' + references(e.refs) + (e.detail ? '<button class="text-action" data-dialog="photo">查看原图与日期</button>' : '');
+      return '<details class="record" data-id="' + safeText(id) + '"' + (open.has(id) ? ' open' : '') +
+        '><summary><time datetime="' + day + '">' + day + '</time><span class="sea">' + seas +
+        '</span><span class="record-title">' + safeText(title) + '</span><span class="kind">' + safeText(kind) +
+        '</span><span class="plus" aria-hidden="true"></span></summary><div class="record-detail">' + detail + '</div></details>';
+    }).join('');
+    if (!rows.length) list.textContent = isLive && !feed ? '可切换到历史事件，查阅已整理的记录。' : '当前筛选下暂无记录。';
+    if (rows.length > visibleCount) list.insertAdjacentHTML('beforeend','<button class="region-follow" id="more-records" type="button">显示更多通报</button>');
+    if (focusId) [...list.querySelectorAll('details')].find(d=>d.dataset.id===focusId)?.querySelector('summary').focus({preventScroll:true});
+    if (moreFocused) (list.querySelector('#more-records') || list.querySelector('details:last-of-type summary'))?.focus({preventScroll:true});
+  }
+  function renderStatus() {
+    const isLive = mode === 'live';
+    $$('.feed-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+    $('#refresh-feed').hidden = !isLive || location.protocol === 'file:';
+    $('#refresh-feed').disabled = loading;
+    let message = '2026.10.27—11.26 · 历史专题按事件发生日收录。';
+    if (isLive) {
+      if (!feed) message = readFailed ? '暂时无法读取通报，稍后可重试。' : '正在读取公开通报…';
+      else {
+        const partial = feed.channels.filter(c => c.status !== 'ok').length;
+        const age = Date.now() - Date.parse(feed.checkedAt);
+        message = '上次检查 ' + stamp(feed.checkedAt) + '（北京时间）';
+        if (location.protocol === 'file:') message += ' · 离线快照';
+        else if (readFailed) message += ' · 连接失败，显示已载入记录';
+        else if (age > 12 * 3600000) message += ' · 暂无近期检查结果';
+        if (partial) message += ' · ' + partial + ' 个栏目未完整读取，已有记录保留';
+        if (!partial && !readFailed && location.protocol !== 'file:') message += ' · 每 6 小时检查';
+      }
+    }
+    $('#feed-status').textContent = message;
+  }
+  function setScope(scope) {
+    if (scope !== 'all' && !Object.hasOwn(regions, scope)) return;
+    currentScope = scope; visibleCount = 20;
+    $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===scope)));
+    renderTimeline(); renderStatus();
+  }
+  function validateFeed(data) {
+    if (data?.version !== 1 || !Number.isFinite(Date.parse(data.checkedAt)) || !Array.isArray(data.channels) || !Array.isArray(data.items)) throw Error('Invalid feed');
+    const keys = new Set();
+    for (const c of data.channels) {
+      if (!officialLink(c.url) || typeof c.name !== 'string' || !['ok','partial','unavailable'].includes(c.status)) throw Error('Invalid channel');
+      keys.add(c.id);
+    }
+    for (const i of data.items) {
+      if (!officialLink(i.url) || !keys.has(i.channel) || !/^\d{4}-\d{2}-\d{2}$/.test(i.date) || typeof i.title !== 'string' || !Array.isArray(i.regions) || !i.regions.length || !i.regions.every(k=>Object.hasOwn(regions,k))) throw Error('Invalid record');
+    }
+  }
+  async function refreshFeed() {
+    if (loading || location.protocol === 'file:') return;
+    loading = true; renderStatus();
+    const controller = new AbortController();
+    const timeout = setTimeout(()=>controller.abort(),16000);
+    try {
+      const response = await fetch('data/timeline.json',{cache:'no-store',signal:controller.signal});
+      if (!response.ok) throw Error('Unavailable');
+      const data = await response.json(); validateFeed(data);
+      const changed = !feed || feed.checkedAt !== data.checkedAt;
+      feed = data; readFailed = false;
+      if (changed && mode === 'live') renderTimeline();
+    } catch {readFailed = true;}
+    finally {clearTimeout(timeout); loading = false; renderStatus();}
+  }
+
+
   function showSources() {
     const sourceRows=Object.entries(sources).map(([id,s])=>'<li><div><small>'+s[0]+(s[2]?' · '+s[2]:'')+'</small>'+link(id,s[1])+'</div></li>').join('');
-    return '<h2 id="reader-title">资料索引</h2><p class="dialog-lead">小组引用的通报、数据和照片。选择标题可前往发布机构的原文。</p><ul class="source-list">'+sourceRows+'</ul>';
+    const channels = (feed?.channels || []).map(c => '<li><div><a class="ref" href="' +
+      safeText(c.url) + '" target="_blank" rel="noopener noreferrer">' + safeText(c.name) +
+      '</a><small>' + (c.status === 'ok' ? '读取成功' : c.status === 'partial' ? '部分内容未读取' : '暂时无法访问') +
+      (c.lastSuccess ? ' · 上次完整读取 ' + stamp(c.lastSuccess) : '') + '</small></div></li>').join('');
+    return '<h2 id="reader-title">来源与收录口径</h2><p>定时检查中国海警局和外交部的公开栏目。按明确的地名和涉海议题筛选标题，外交部例行记者会同时检查答问正文。通报数量不能直接衡量海上摩擦次数。</p>' +
+      '<ul class="source-list">' + channels + '</ul><h3>历史观察资料</h3><p>2026 年 10 月 27 日至 11 月 26 日专题引用的通报、数据和照片。</p><ul class="source-list">' + sourceRows + '</ul>';
   }
   function showPhoto() {
     return '<h2 id="reader-title">一张照片，两个日期</h2>' +
@@ -100,9 +207,12 @@
     const button=e.target.closest('button,a');
     if(!button)return;
     if(button.dataset.region){setRegion(button.dataset.region);history.replaceState(null,'','#'+currentRegion);return;}
+    if(button.id==='refresh-feed'){refreshFeed();return;}
+    if(button.id==='more-records'){visibleCount+=20;renderTimeline();return;}
+    if(button.dataset.mode){mode=button.dataset.mode;setScope(currentScope);return;}
     if(button.dataset.scope){setScope(button.dataset.scope);return;}
     if(button.dataset.dialog){openReader(button.dataset.dialog);return;}
-    if(button.dataset.follow){setScope(button.dataset.follow);location.hash='timeline';$('#timeline').scrollIntoView({block:'start'});return;}
+    if(button.dataset.follow){mode='archive';setScope(button.dataset.follow);location.hash='timeline';$('#timeline').scrollIntoView({block:'start'});return;}
     if(button.matches('.o-entry')) {
       e.preventDefault();const key=button.hash.slice(1);
       if(location.hash!==button.hash)location.hash=key;else regionRoute(key,true);
@@ -118,5 +228,8 @@
     e.preventDefault();$('#'+keys[index]).click();$('#'+keys[index]).focus();
   });
   setRegion(currentRegion); setScope(currentScope);
+  refreshFeed();
+  setInterval(()=>{if(!document.hidden)refreshFeed();}, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFeed();});
   window.addEventListener('hashchange',routeHash);routeHash();
 })();
