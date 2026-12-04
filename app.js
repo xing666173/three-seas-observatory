@@ -42,6 +42,12 @@
   let loading = false;
   let readFailed = false;
   let visibleCount = 20;
+  const requestKey = 'three-seas.manual-request.v1';
+  let pendingAt = 0;
+  let submitting = false;
+  let requestMessage = '';
+  let watchTimer;
+  try { pendingAt = Number(localStorage.getItem(requestKey)) || 0; } catch { /* Private browser storage is optional. */ }
   const allowedHosts = new Set(['www.mfa.gov.cn', 'www.ccg.gov.cn']);
   const timeFormat = new Intl.DateTimeFormat('zh-CN', {timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false});
 
@@ -97,6 +103,8 @@
     $$('.feed-modes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
     $('#refresh-feed').hidden = !isLive || location.protocol === 'file:';
     $('#refresh-feed').disabled = loading;
+    $('.feed-actions').hidden = !isLive || location.protocol === 'file:';
+    displayRequest(isLive);
     let message = '2026.10.27—11.26 · 历史专题按事件发生日收录。';
     if (isLive) {
       if (!feed) message = readFailed ? '暂时无法读取通报，稍后可重试。' : '正在读取公开通报…';
@@ -112,6 +120,74 @@
       }
     }
     $('#feed-status').textContent = message;
+  }
+  function rememberRequest(value) {
+    pendingAt = value;
+    try {
+      if (value) localStorage.setItem(requestKey, String(value));
+      else localStorage.removeItem(requestKey);
+    } catch { /* The current tab still tracks the request. */ }
+  }
+  function displayRequest(isLive) {
+    if (pendingAt && feed) {
+      const collected = Date.parse(feed.checkedAt) >= (pendingAt + 1) * 1000;
+      const acknowledged = Number(feed.lastManualRun?.publicRequestedThrough || 0) >= pendingAt;
+      if (collected || acknowledged) {
+        const ok = feed.channels.filter(channel => channel.status === 'ok').length;
+        requestMessage = '本次请求已有新结果 · ' + stamp(feed.checkedAt) + '（北京时间），' +
+          ok + '/' + feed.channels.length + ' 个栏目完整读取。';
+        rememberRequest(0);
+        clearInterval(watchTimer); watchTimer = undefined;
+      }
+    }
+    if (pendingAt && Date.now() - pendingAt * 1000 > 12 * 3600000) {
+      rememberRequest(0);
+      clearInterval(watchTimer); watchTimer = undefined;
+      requestMessage = '请求等待时间过长，可再次提交。';
+    }
+    const button = $('#manual-grab');
+    button.disabled = submitting || Boolean(pendingAt);
+    button.textContent = submitting ? '正在提交…' : pendingAt ? '已排队' : '手动抓取';
+    const status = $('#grab-status');
+    status.textContent = pendingAt
+      ? '请求已收到。云端约每 5 分钟检查队列，同批请求合并抓取；发布后本页自动显示结果。'
+      : requestMessage;
+    status.hidden = !isLive || !status.textContent;
+  }
+  function watchRequest() {
+    if (watchTimer || !pendingAt) return;
+    watchTimer = setInterval(() => {
+      if (!document.hidden && pendingAt) refreshFeed();
+    }, 20000);
+  }
+  async function requestCollection() {
+    if (submitting || pendingAt) return;
+    submitting = true;
+    requestMessage = '';
+    renderStatus();
+    const controller = new AbortController();
+    const deadline = setTimeout(() => controller.abort(), 15000);
+    try {
+      const config = await fetch('data/request-channel.json', {signal: controller.signal});
+      if (!config.ok) throw Error('config');
+      const {topic, signal} = await config.json();
+      if (!/^three-seas-observatory-[a-z0-9]+$/.test(topic) || signal !== 'refresh-official-releases-v1') throw Error('config');
+      const response = await fetch('https://ntfy.sh/' + topic, {
+        method: 'POST', body: signal, credentials: 'omit', referrerPolicy: 'no-referrer',
+        signal: controller.signal
+      });
+      if (response.status === 429) throw Error('rate-limit');
+      if (!response.ok) throw Error('network');
+      const receipt = await response.json();
+      if (receipt.event !== 'message' || receipt.topic !== topic || receipt.message !== signal ||
+          !Number.isSafeInteger(receipt.time) || receipt.time <= 0) throw Error('receipt');
+      rememberRequest(receipt.time);
+      watchRequest();
+    } catch (error) {
+      requestMessage = error.message === 'rate-limit' ? '当前请求较多，请稍后再试。' : '未收到队列回执，请稍后再试。';
+    } finally {
+      clearTimeout(deadline); submitting = false; renderStatus();
+    }
   }
   function setScope(scope) {
     if (scope !== 'all' && !Object.hasOwn(regions, scope)) return;
@@ -208,6 +284,7 @@
     if(!button)return;
     if(button.dataset.region){setRegion(button.dataset.region);history.replaceState(null,'','#'+currentRegion);return;}
     if(button.id==='refresh-feed'){refreshFeed();return;}
+    if(button.id==='manual-grab'){requestCollection();return;}
     if(button.id==='more-records'){visibleCount+=20;renderTimeline();return;}
     if(button.dataset.mode){mode=button.dataset.mode;setScope(currentScope);return;}
     if(button.dataset.scope){setScope(button.dataset.scope);return;}
@@ -228,6 +305,7 @@
     e.preventDefault();$('#'+keys[index]).click();$('#'+keys[index]).focus();
   });
   setRegion(currentRegion); setScope(currentScope);
+  watchRequest();
   refreshFeed();
   setInterval(()=>{if(!document.hidden)refreshFeed();}, 5 * 60 * 1000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshFeed();});

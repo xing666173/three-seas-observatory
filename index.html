@@ -30,7 +30,8 @@
  <div class="section-head"><div><h2 id="timeline-title">动态时间线</h2></div>
  <div class="filters" role="group" aria-label="筛选海域"><button data-scope="all" aria-pressed="true">全部海域</button><button data-scope="yellow" aria-pressed="false">黄海</button><button data-scope="east" aria-pressed="false">东海</button><button data-scope="south" aria-pressed="false">南海</button></div></div>
  <div class="feed-tools"><div class="feed-modes" role="group" aria-label="时间线类型"><button data-mode="live" aria-pressed="true">公开通报</button><button data-mode="archive" aria-pressed="false">历史事件</button></div>
- <button class="text-action" id="refresh-feed" type="button">检查更新</button></div>
+ <div class="feed-actions"><button class="text-action" id="refresh-feed" type="button">读取最新结果</button><button class="button solid" id="manual-grab" type="button">手动抓取</button></div></div>
+ <p id="grab-status" role="status" aria-live="polite" hidden></p>
  <p id="feed-status" role="status">正在读取公开通报…</p>
  <p id="result-count"></p><div id="event-list"></div>
 </div></section>

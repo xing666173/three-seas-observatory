@@ -130,6 +130,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{scroll-margin-block:1
 .timeline.section{padding-block:clamp(2rem,4.7vw,4rem);border-top:1px solid var(--rule)}
 .timeline .section-head{margin-bottom:1.1rem}.feed-tools,.feed-modes{display:flex;align-items:center;gap:.75rem}
 .feed-tools{justify-content:space-between;border-block:1px solid var(--rule);padding:.35rem 0}
+.feed-tools,.feed-actions{display:flex;flex-wrap:wrap;align-items:center}
+.feed-actions{gap:.75rem}
+#manual-grab{min-height:40px;padding:.36rem .85rem}
+#manual-grab:disabled{background:#e1e9e2;color:#385247;border-color:#c4d2c8}
+#grab-status{font-size:.94rem;line-height:1.65;margin:.7rem 0;color:var(--accent)}
+.feed-actions[hidden],#grab-status[hidden]{display:none}
 .feed-modes button{border-radius:3px;min-height:40px;padding:.35rem .8rem;color:var(--muted)}
 .feed-modes button[aria-pressed=true]{background:var(--mist);color:var(--ink);font-weight:700}
 #feed-status{margin:1rem 0 .4rem;font-size:.94rem;color:var(--muted)}#refresh-feed[hidden]{display:none}

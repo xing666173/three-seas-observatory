@@ -1,5 +1,6 @@
 """Collect public release metadata from the China Coast Guard and the Foreign Ministry."""
 import json
+import os
 import re
 import sys
 import time
@@ -148,7 +149,18 @@ def main():
         key = (item["channel"].split("-")[0], item["date"], re.sub(r"\s+", "", item["title"]))
         unique.setdefault(key, item)
     items = sorted(unique.values(), key=lambda item: (item["date"], item["url"]), reverse=True)
-    save(OUTPUT, {"version": 1, "checkedAt": stamp, "channels": channels, "items": items})
+    manual_run = previous.get("lastManualRun")
+    run_id = os.getenv("GITHUB_RUN_ID", "")
+    request_time = os.getenv("PUBLIC_REQUEST_TIME", "0")
+    public_request = request_time.isdigit() and int(request_time) > 0
+    if run_id.isdigit() and (public_request or os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"):
+        manual_run = {"id": run_id, "checkedAt": stamp}
+        if public_request:
+            manual_run["publicRequestedThrough"] = int(request_time)
+    payload = {"version": 1, "checkedAt": stamp, "channels": channels, "items": items}
+    if manual_run:
+        payload["lastManualRun"] = manual_run
+    save(OUTPUT, payload)
     save(CACHE, {"version": 1, "entries": {u: v for u, v in cache.items() if v["date"] >= cutoff.isoformat()}})
     print("Checked", [(c["id"], c["status"]) for c in channels], "archived releases:", len(items))
 

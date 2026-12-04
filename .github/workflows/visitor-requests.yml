@@ -1,0 +1,32 @@
+name: Check visitor requests
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: observatory-visitor-queue
+  cancel-in-progress: false
+
+jobs:
+  pickup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - id: queue
+        name: Look for an outstanding request
+        env:
+          QUEUE_ONLY: 'true'
+        run: python3 scripts/request_queue.py
+      - name: Start the shared collector
+        if: steps.queue.outputs.collect == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run observatory.yml --ref main -f queue_only=true
