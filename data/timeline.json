@@ -1,41 +1,41 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-05T23:46:21+08:00",
+  "checkedAt": "2026-12-06T08:14:26+08:00",
   "channels": [
     {
       "id": "ccg-law",
       "name": "中国海警局 · 维权执法",
       "url": "https://www.ccg.gov.cn/wqzf/",
       "status": "ok",
-      "lastSuccess": "2026-12-05T23:46:21+08:00"
+      "lastSuccess": "2026-12-06T08:14:26+08:00"
     },
     {
       "id": "ccg-coop",
       "name": "中国海警局 · 国际合作",
       "url": "https://www.ccg.gov.cn/gjhz/",
       "status": "ok",
-      "lastSuccess": "2026-12-05T23:46:21+08:00"
+      "lastSuccess": "2026-12-06T08:14:26+08:00"
     },
     {
       "id": "ccg-news",
       "name": "中国海警局 · 海警要闻",
       "url": "https://www.ccg.gov.cn/hjyw/",
       "status": "ok",
-      "lastSuccess": "2026-12-05T23:46:21+08:00"
+      "lastSuccess": "2026-12-06T08:14:26+08:00"
     },
     {
       "id": "mfa-oceans",
       "name": "外交部 · 边界与海洋事务司",
       "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/xgxw_674673/",
       "status": "ok",
-      "lastSuccess": "2026-12-05T23:46:21+08:00"
+      "lastSuccess": "2026-12-06T08:14:26+08:00"
     },
     {
       "id": "mfa-brief",
       "name": "外交部 · 例行记者会",
       "url": "https://www.mfa.gov.cn/web/wjdt_674879/fyrbt_674889/",
       "status": "ok",
-      "lastSuccess": "2026-12-05T23:46:21+08:00"
+      "lastSuccess": "2026-12-06T08:14:26+08:00"
     }
   ],
   "items": [
