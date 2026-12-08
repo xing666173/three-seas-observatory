@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-07T16:31:42+08:00",
+  "checkedAt": "2026-12-08T10:16:20+08:00",
   "channels": [
     {
       "id": "ccg-law",
       "name": "中国海警局 · 维权执法",
       "url": "https://www.ccg.gov.cn/wqzf/",
       "status": "ok",
-      "lastSuccess": "2026-12-07T16:31:42+08:00"
+      "lastSuccess": "2026-12-08T10:16:20+08:00"
     },
     {
       "id": "ccg-coop",
       "name": "中国海警局 · 国际合作",
       "url": "https://www.ccg.gov.cn/gjhz/",
-      "status": "ok",
+      "status": "unavailable",
       "lastSuccess": "2026-12-07T16:31:42+08:00"
     },
     {
@@ -21,24 +21,42 @@
       "name": "中国海警局 · 海警要闻",
       "url": "https://www.ccg.gov.cn/hjyw/",
       "status": "ok",
-      "lastSuccess": "2026-12-07T16:31:42+08:00"
+      "lastSuccess": "2026-12-08T10:16:20+08:00"
     },
     {
       "id": "mfa-oceans",
       "name": "外交部 · 边界与海洋事务司",
       "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/xgxw_674673/",
       "status": "ok",
-      "lastSuccess": "2026-12-07T16:31:42+08:00"
+      "lastSuccess": "2026-12-08T10:16:20+08:00"
     },
     {
       "id": "mfa-brief",
       "name": "外交部 · 例行记者会",
       "url": "https://www.mfa.gov.cn/web/wjdt_674879/fyrbt_674889/",
       "status": "ok",
-      "lastSuccess": "2026-12-07T16:31:42+08:00"
+      "lastSuccess": "2026-12-08T10:16:20+08:00"
     }
   ],
   "items": [
+    {
+      "date": "2026-12-07",
+      "regions": [
+        "south"
+      ],
+      "title": "2026年12月7日外交部发言人毛宁主持例行记者会",
+      "channel": "mfa-brief",
+      "url": "https://www.mfa.gov.cn/web/wjdt_674879/fyrbt_674889/202612/t20261207_12074540.shtml"
+    },
+    {
+      "date": "2026-12-07",
+      "regions": [
+        "east"
+      ],
+      "title": "中国海警舰艇编队12月7日在我钓鱼岛及其附属岛屿领海内维权巡航",
+      "channel": "ccg-law",
+      "url": "https://www.ccg.gov.cn/wqzf/202612/t20261207_3327.html"
+    },
     {
       "date": "2026-12-06",
       "regions": [
